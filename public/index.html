@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>定向越野赛道设计系统</title>
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🧭 定向越野赛道设计系统</div>
+  <div class="top-actions">
+    <label class="seed-box">
+      地形种子
+      <input id="seedInput" type="number" min="1" placeholder="随机">
+    </label>
+    <button id="btnRegen" class="btn">重新生成地形</button>
+    <button id="btnPlan" class="btn btn-primary">编排赛道</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- 左侧:地图 -->
+  <section class="map-wrap">
+    <canvas id="map"></canvas>
+    <div class="map-hint" id="mapHint">正在加载地图…</div>
+    <div class="map-scale" id="mapScale"></div>
+  </section>
+
+  <!-- 右侧:操作与结果 -->
+  <aside class="sidebar">
+    <div class="panel">
+      <h2>放置检查点</h2>
+      <div class="kind-switch">
+        <label><input type="radio" name="placeKind" value="control" checked> 检查点</label>
+        <label><input type="radio" name="placeKind" value="start"> 起点</label>
+        <label><input type="radio" name="placeKind" value="finish"> 终点</label>
+      </div>
+      <p class="tip">在地图空白处点击放置;点击已有检查点可选中,按 Delete 删除或用下方按钮操作。</p>
+      <div class="ctrl-actions">
+        <input id="renameInput" type="text" maxlength="20" placeholder="重命名选中点">
+        <button id="btnRename" class="btn btn-sm" disabled>改名</button>
+        <button id="btnDelete" class="btn btn-sm btn-danger" disabled>删除</button>
+      </div>
+      <div class="legend">
+        <span><i style="background:#cfe8a8"></i>开阔地</span>
+        <span><i style="background:#8fbf6f"></i>林地</span>
+        <span><i style="background:#4e7a3c"></i>密林</span>
+        <span><i style="background:#c9b97a"></i>沼泽</span>
+        <span><i style="background:#d9c38f"></i>路网</span>
+        <span><i style="background:#7fb6e6"></i>水域</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>检查点清单 <small id="ctrlCount"></small></h2>
+      <ul id="ctrlList" class="ctrl-list"></ul>
+    </div>
+
+    <div class="panel">
+      <h2>赛道方案</h2>
+      <div class="cat-tabs" id="catTabs"></div>
+      <div id="courseSummary"></div>
+      <div class="display-opts">
+        <label><input type="checkbox" id="showAlternatives" checked> 显示备选路线</label>
+        <label><input type="checkbox" id="showContours" checked> 等高线</label>
+      </div>
+      <div id="legList" class="leg-list"></div>
+    </div>
+
+    <div class="panel">
+      <h2>告警</h2>
+      <ul id="warningList" class="warning-list"></ul>
+    </div>
+  </aside>
+</main>
+
+<script src="/assets/js/app.js"></script>
+</body>
+</html>
